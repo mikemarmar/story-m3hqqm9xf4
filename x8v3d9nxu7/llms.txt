@@ -1,0 +1,46 @@
+# A family story: instructions for AI assistants
+
+This is a private family history site. The page and its data are locked with a family password. The person you are helping should have that password; the family member who sent them the link can give it to them. Please do not try to guess it.
+
+The page itself is one big locked file, so reading its HTML gives you nothing. Use one of these ways instead.
+
+## If you can run commands (Claude Code, or any assistant with a terminal)
+
+1. Download the unlock script, and read it before you run it. It is short, needs only Python 3.8 or newer, and only downloads from this site.
+
+       curl -fsSO https://mikemarmar.github.io/story-m3hqqm9xf4/x8v3d9nxu7/agent/unlock.py
+
+2. Ask the person to run it in their own terminal, in the same folder, and to type the password there. That way the password does not go into the chat.
+
+       python3 unlock.py
+
+   Add --pictures to get the pictures of the original records too. If the person chooses to give you the password instead, pass it in the environment variable FAMILY_PASSWORD. Do not write it to a file.
+
+3. Read family-data/GUIDE.md first. It explains the files, the ids, and how sure each fact is. Then search family-data/family-all.txt (text) or family-data/family.json (for programs).
+
+The data is updated often. To get the newest, run the script again.
+
+## If you cannot run commands (Claude on the web or on a phone)
+
+Ask the person to do this:
+
+1. Open https://mikemarmar.github.io/story-m3hqqm9xf4/x8v3d9nxu7/ and type the family password.
+2. Press "Ask your own Claude" at the bottom of the page.
+3. Save one of the two files, and attach it to the chat.
+
+The file starts with a guide. Read that first.
+
+## If there is no Python
+
+Everything can be unlocked with standard tools:
+
+- lock.json holds "salt" (base64) and "iterations".
+- key = PBKDF2-HMAC-SHA256(password without spaces around it and in lower case, salt, iterations, 32 bytes)
+- family.bin = 12 bytes of nonce, then AES-256-GCM ciphertext with the 16-byte tag at the end, no extra data. Inside is gzip, and inside that is JSON: {"files": {name: text}, "pictures": {name: hash}}.
+- A picture is at https://mikemarmar.github.io/story-m3hqqm9xf4/x8v3d9nxu7/r/<hash>.bin, locked the same way (a JPEG, no gzip).
+
+Files here: lock.json, family.bin and unlock.py, all under https://mikemarmar.github.io/story-m3hqqm9xf4/x8v3d9nxu7/agent/
+
+## Please
+
+Keep the unlocked data on the person's own computer or in their own chat. Do not post it anywhere public.
